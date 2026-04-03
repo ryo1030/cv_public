@@ -38,11 +38,11 @@ MySQL | PostgreSQL | Oracle | SQL Server | Redis | Memcached | Cloud Spanner
 
 #### AWS
 
-VPC | S3 | API Gateway | ELB | EC2 | ECS | Fargate | Lambda | SQS | SES | OpenSearch | Cognito | CDK | AppConfig | CloudWatch Evidently | Lightsail | EKS | Route53 | IAM | RDS(MySQL) | DynamoDB | ElastiCache(Redis) | CloudWatch
+VPC | S3 | API Gateway | ELB | EC2 | ECS | Fargate | Lambda | SQS | SES | OpenSearch | Cognito | CDK | AppConfig | CloudWatch Evidently | Lightsail | EKS | Route53 | IAM | RDS(MySQL) | DynamoDB | ElastiCache(Redis) | CloudWatch | Bedrock
 
 #### GCP
 
-VPC | GKE(Kubernetes) | Cloud Run | Cloud Spanner | Cloud Pub/Sub
+VPC | GKE(Kubernetes) | Cloud Run | Cloud Spanner | Cloud Pub/Sub | Files API
 
 ### SaaS/PaaS/BaaS
 
@@ -85,6 +85,7 @@ Prisma | Terraform | gRPC | GraphQL | mux | ent | gorm | Docker | Jenkins | Capi
     - バッチ・ワーカーの保守・開発
     - リファクタリング
   - パスキー認証の設計・実装
+  - OCR基盤の設計・実装
   - コードレビュー
 
 ### 2024年8月～2025年10月 生成AI活用型HRテックスタートアップ
