@@ -10,13 +10,15 @@
 
 ## 概要
 
-大学を卒業後、名古屋市内での大手SIerや自社サービスを運営する大手不動産会社の勤務を経て、東京でフリーランスとして活動を開始。複数案件を並行しながら、プロジェクトの立ち上げから保守まで幅広く担当している。
+大学を卒業後、名古屋市内での大手SIerや自社サービスを運営する大手不動産会社の勤務を経て、東京でフリーランスとして活動を開始。複数案件を並行した時期も含め、プロジェクトの立ち上げから保守まで幅広く担当してきた。
 
 キャリアを転換する中で、プログラミング、設計から要件定義、仕様調整、ブリッジSE、マネジメントと幅広いエンジニア業務を経験する。
 
 サーバーサイドを専門としており、Go, TypeScriptでのAPI開発を得意としている。API開発においては、REST APIの他、GraphQL, gRPCでの開発も対応可能。
 
-直近では生成AIを用いたSaaSの0→1開発や国内大手の電子契約サービス・ビデオストリーミングサービスの開発に携わっている。
+直近では国内大手の電子契約サービスで、ドメイン駆動設計(DDD)を用いたリアーキテクトに取り組んでいる。リアーキテクトはAIエージェントによる開発を中心に進めている。設計・実装・テストの各工程で、エージェント向けのハーネス(Skills、AGENTS.md、CIでのリンター・テストなど)を整備した。開発には主にClaude Codeを使い、Codexも併用している。ADE(Agent Development Environment)にはOrcaを使用。
+
+これまでに生成AIを用いたSaaSの0→1開発や、ビデオストリーミングサービスの開発にも携わった。
 
 ## スキル
 
@@ -50,11 +52,11 @@ Vercel | Supabase | GitHub | GitHub Actions | Bitbucket | GitLab | GitLab CI/CD 
 
 ### AI関連
 
-GitHub Copilot | Codex | Claude Code | Cursor | LangChain
+GitHub Copilot | Codex | Claude Code | Cursor | LangChain | Orca
 
 ### その他
 
-Prisma | Terraform | gRPC | GraphQL | mux | ent | gorm | Docker | Jenkins | Capistrano | nginx | Apache | Kibana | ecspresso
+Prisma | Terraform | gRPC | GraphQL | mux | ent | gorm | Docker | Jenkins | Capistrano | nginx | Apache | Kibana | ecspresso | Playwright
 
 <div style="page-break-before:always"></div>
 
@@ -66,11 +68,32 @@ Prisma | Terraform | gRPC | GraphQL | mux | ent | gorm | Docker | Jenkins | Capi
 - 職務内容
   - 電子契約サービスのバックエンド/API開発・保守を担当。
   - 負債脱却を目的としたマイクロサービス化と既存コードの移行計画を推進。
+  - ドメイン駆動設計(DDD)を用いたリアーキテクトを、AIエージェントによる開発を中心に推進。
+  - ドメイン分割の立ち上げ時はチームメンバーと相談しながら進め、以降は一人で推進。
   - リモート署名サービスの移管に伴う設計・実装調整を担当。
 - 組織・役割
   - 組織: エンジニア5名
   - 役割: バックエンドエンジニア
 - 実績・取り組み
+  - ドメイン駆動設計(DDD)を用いたリアーキテクト
+    - 既存コードからドメイン知識とビジネスロジックを整理し、境界づけられたコンテキスト(BC)ごとにドメインを分割
+    - ドメインエキスパートやチームメンバーとイベントストーミングを実施し、BCを整理
+    - AIエージェントによる開発を中心に進めるための整備
+      - コンテキストマップの作成
+      - 設計・実装・テスト向けのハーネスを整備し、実装効率を向上
+        - Claude CodeのSkills・カスタムコマンドの作成
+        - CLAUDE.md・AGENTS.mdの整備
+        - CIでのリンター・テストの整備
+      - QA工程の結合テスト向けの仕組みを整備
+        - テストケース作成の半自動化
+        - Playwrightを用いたテスト実行の自動化
+    - 他のメンバーもドメイン分割を開発できるよう、開発フローを整備
+    - ドメイン分割と並行して、Transactional Outboxパターンの導入とGORM v1からv2への移行を実施
+    - AWS AppConfigで新経路へ切り替える方式のトランクベース開発を実施
+  - Claude Codeのクラウド上での定期実行を用いた開発業務の自動化
+    - 社内ツールを用いて、ドメイン分割の全体マイルストーン、リリース状況、スプリント状況などのスケジュールを可視化
+    - リリース前後に発生する旧経路のコード削除などの定型開発業務について、チケット作成から実装、PR作成までを自動化
+    - 他エピックの開発内容を把握する際の認知負荷を下げるため、PRや資料を収集して図解する仕組みを整備
   - 既存のバックエンドコードをマイクロサービス環境へリプレイス
     - マイクロサービスのインフラ環境をTerraformで構築
     - 実装方針のドキュメンテーション・認識合わせ
@@ -108,6 +131,9 @@ Prisma | Terraform | gRPC | GraphQL | mux | ent | gorm | Docker | Jenkins | Capi
   - 外部サービス連携
     - OAuthコールバック連携の設計・実装
     - Lambda/SQSを用いたデータ同期処理の設計・実装
+  - 開発プロセスの改善
+    - Cursor Tab(AIによるコード補完)を用いて実装効率を向上
+    - 仕様駆動開発(SDD)を取り入れ、開発スピードを向上
 
 ### 2022年10月～2024年3月 HRテックSaaSスタートアップ
 #### 役割: バックエンドエンジニア/API開発【Go/GraphQL/TypeScript/Vue.js/Nuxt.js/Terraform/MySQL】
@@ -312,7 +338,6 @@ Prisma | Terraform | gRPC | GraphQL | mux | ent | gorm | Docker | Jenkins | Capi
 既存のコードを解析し、保守性が高い(可読性が高い、テストが実装しやすい)形で実装しなおすことができる。また日々の開発の中で、改善提案を推し進めていくことが可能。
 
 ## 興味関心があるもの
-* 生成AIを用いた開発
-* TypeScriptを用いた開発(Next.js/React)
-* Infrastructure as Code
-* テスト駆動開発
+* BDD(振る舞い駆動開発)で定義した振る舞いを、形式手法で決定論的に検証するアプローチ
+  * QuintやLeanを用いた仕様の検証
+  * pstack(AIエージェント向けのSkills集)を用いた、形式検証の開発フローへの組み込み
